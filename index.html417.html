@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 3 — Модуль 3: 30 интерактивных игр (Present Simple, Some / Any, Еда)</title>
+<style>
+  :root {
+    --shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+    --text: #1E293B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, #FF9A9E 0%, #FAD0C4 25%, #FBC2EB 55%, #A6C1EE 85%, #84FAB0 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(90deg, #FF512F 0%, #DD2476 35%, #FF8008 70%, #FFC837 100%);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-box h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.28);
+  }
+  .title-box p {
+    margin: 3px 0 0;
+    font-size: 0.88rem;
+    opacity: 0.96;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .badge-score {
+    background: #FFFBEB;
+    color: #B45309;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+  }
+  .btn {
+    border: none;
+    border-radius: 999px;
+    padding: 9px 14px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn-music { background: #FFD93D; color: #1E293B; }
+  .btn-cheat { background: #10B981; color: #fff; }
+  .btn-gift { background: #EC4899; color: #fff; }
+  .btn-cert { background: #3B82F6; color: #fff; }
+  .btn-speak { background: #F97316; color: #fff; padding: 6px 12px; font-size: 0.85rem; }
+
+  .container {
+    max-width: 1180px;
+    margin: 22px auto 60px;
+    padding: 0 16px;
+  }
+
+  .progress-wrap {
+    background: rgba(255,255,255,0.94);
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+  .progress-bar {
+    height: 16px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FF512F, #F59E0B, #10B981, #3B82F6);
+    transition: width 0.4s ease;
+  }
+
+  .game-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+    gap: 8px;
+    background: rgba(255,255,255,0.94);
+    padding: 14px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .nav-dot {
+    border: 2px solid #CBD5E1;
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 8px 4px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .nav-dot:hover { border-color: #FF512F; transform: scale(1.05); }
+  .nav-dot.active {
+    background: linear-gradient(135deg, #FF512F, #F59E0B);
+    color: #fff;
+    border-color: transparent;
+  }
+  .nav-dot.done {
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .game-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 4px solid #F97316;
+  }
+  .game-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px dashed #E2E8F0;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .game-tag {
+    background: linear-gradient(90deg, #FF512F, #DD2476);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.82rem;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .game-title {
+    margin: 0;
+    font-size: 1.35rem;
+    color: #0F172A;
+  }
+  .game-task {
+    font-size: 1.04rem;
+    background: #FFF7ED;
+    border-left: 5px solid #F97316;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+
+  .prompt-box {
+    background: linear-gradient(135deg, #FEF9C3, #FFEDD5);
+    border: 3px solid #F97316;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .prompt-en {
+    font-size: 1.42rem;
+    font-weight: 800;
+    color: #1E293B;
+    margin-bottom: 6px;
+  }
+  .prompt-ru {
+    font-size: 0.98rem;
+    color: #475569;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .opt-btn {
+    background: #F8FAFC;
+    border: 3px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: #1E293B;
+  }
+  .opt-btn:hover {
+    background: #FFF7ED;
+    border-color: #F97316;
+    transform: translateY(-2px);
+  }
+  .opt-btn.correct {
+    background: #DCFCE7;
+    border-color: #16A34A;
+    color: #14532D;
+  }
+  .opt-btn.wrong {
+    background: #FEE2E2;
+    border-color: #DC2626;
+    color: #7F1D1D;
+  }
+
+  .builder-area {
+    min-height: 58px;
+    background: #F1F5F9;
+    border: 3px dashed #94A3B8;
+    border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .chip {
+    background: linear-gradient(135deg, #F97316, #EC4899);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+  }
+  .chip.in-answer {
+    background: linear-gradient(135deg, #3B82F6, #6366F1);
+  }
+
+  .match-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .match-item {
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 3px solid #CBD5E1;
+    background: #F8FAFC;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    font-size: 1rem;
+  }
+  .match-item.selected {
+    border-color: #F97316;
+    background: #FFEDD5;
+  }
+  .match-item.matched {
+    border-color: #16A34A;
+    background: #DCFCE7;
+    color: #14532D;
+    cursor: default;
+  }
+
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+  .text-input {
+    font-size: 1.15rem;
+    padding: 11px 16px;
+    border-radius: 14px;
+    border: 3px solid #94A3B8;
+    font-weight: 700;
+    min-width: 240px;
+  }
+  .feedback {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: none;
+  }
+  .feedback.ok {
+    display: block;
+    background: #DCFCE7;
+    color: #166534;
+    border: 2px solid #22C55E;
+  }
+  .feedback.err {
+    display: block;
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 2px solid #EF4444;
+  }
+
+  .game-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 2px solid #F1F5F9;
+  }
+
+  /* Modals */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.75);
+    z-index: 200;
+    overflow-y: auto;
+    padding: 20px;
+  }
+  .modal.open { display: flex; align-items: flex-start; justify-content: center; }
+  .modal-box {
+    background: #fff;
+    border-radius: 24px;
+    max-width: 960px;
+    width: 100%;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    margin: auto;
+  }
+  .close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #EF4444;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-weight: 900;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  /* Cheat Sheet */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .cheat-card {
+    background: #F8FAFC;
+    border-radius: 16px;
+    padding: 14px;
+    border: 2px solid #CBD5E1;
+  }
+  .cheat-card h3 {
+    margin: 0 0 8px;
+    color: #C2410C;
+    font-size: 1.04rem;
+  }
+  table.gram {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  table.gram th, table.gram td {
+    border: 1px solid #CBD5E1;
+    padding: 5px 8px;
+    text-align: left;
+  }
+  table.gram th { background: #FFEDD5; }
+
+  /* Gift Chest */
+  .gift-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .gift-item {
+    border: 3px dashed #CBD5E1;
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+    background: #F8FAFC;
+    opacity: 0.55;
+  }
+  .gift-item.unlocked {
+    border: 3px solid #F59E0B;
+    background: linear-gradient(135deg, #FEF9C3, #FFEDD5);
+    opacity: 1;
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+  }
+  .gift-emoji { font-size: 2.5rem; }
+  .surprise-box {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #FFF7ED, #EFF6FF);
+    border: 3px solid #F97316;
+    text-align: center;
+  }
+
+  /* Certificate */
+  .cert-paper {
+    border: 12px double #F97316;
+    border-radius: 20px;
+    padding: 28px;
+    text-align: center;
+    background: radial-gradient(circle at top, #FFFBEB 0%, #FFEDD5 60%, #FCE7F3 100%);
+    color: #1E293B;
+  }
+  .cert-paper h2 {
+    font-size: 2rem;
+    color: #C2410C;
+    margin: 6px 0;
+  }
+  .cert-name-input {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-align: center;
+    border: none;
+    border-bottom: 3px dashed #C2410C;
+    background: transparent;
+    color: #0F172A;
+    padding: 4px 12px;
+    margin: 10px 0;
+    width: 85%;
+    max-width: 440px;
+  }
+  .cert-stats {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+    font-weight: 800;
+  }
+  .cert-pill {
+    background: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid #F97316;
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #certPrintable, #certPrintable * { visibility: visible; }
+    #certPrintable {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+    }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="title-box">
+      <h1>🍕 Spotlight 3 • Module 3: 30 Игр</h1>
+      <p><b>Present Simple</b> (do / does, -s) и местоимения <b>some / any</b> (стр. 95–96)</p>
+    </div>
+    <div class="controls">
+      <span class="badge-score">⭐ Звёзды: <span id="starCount">0</span> / 300</span>
+      <button class="btn btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВЫКЛ</button>
+      <button class="btn btn-cheat" onclick="openModal('cheatModal')">📖 Шпаргалка</button>
+      <button class="btn btn-gift" onclick="openGifts()">🎁 Подарки</button>
+      <button class="btn btn-cert" onclick="openCert()">🏆 Сертификат</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>Пройдено игр: <b id="doneCount">0</b> из 30</span>
+      <span id="rankLabel">Юный шеф-повар 👨‍🍳</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="game-nav" id="gameNav"></div>
+
+  <div class="game-card" id="gameStage"></div>
+</div>
+
+<!-- Шпаргалка на русском языке -->
+<div class="modal" id="cheatModal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeModal('cheatModal')">✕</button>
+    <h2>📖 Шпаргалка: Spotlight 3 — Модуль 3 (Grammar Reference, стр. 95–96)</h2>
+
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h3>1. Present Simple: Утверждение (+)</h3>
+        <p style="font-size:0.84rem; margin:0 0 6px;">Регулярные действия и привычки. В <b>3-м лице ед. числа (he, she, it)</b> к глаголу добавляется <b>-s</b>.</p>
+        <table class="gram">
+          <tr><th>Местоимение</th><th>Глагол</th><th>Перевод</th></tr>
+          <tr><td>I / You / We / They</td><td><b>like</b></td><td>люблю / любишь / любим / любят</td></tr>
+          <tr><td>He / She / It</td><td><b>likes</b></td><td>он / она / оно любит</td></tr>
+        </table>
+      </div>
+
+      <div class="cheat-card">
+        <h3>2. Отрицание (–) в Present Simple</h3>
+        <p style="font-size:0.84rem; margin:0 0 6px;">После <b>doesn't</b> глагол пишется в начальной форме <b>без -s</b>!</p>
+        <table class="gram">
+          <tr><th>Полная форма</th><th>Краткая форма</th></tr>
+          <tr><td>I / You / We / They <b>do not like</b></td><td><b>don't like</b></td></tr>
+          <tr><td>He / She / It <b>does not like</b></td><td><b>doesn't like</b></td></tr>
+        </table>
+      </div>
+
+      <div class="cheat-card">
+        <h3>3. Вопросы (?) и Краткие ответы</h3>
+        <table class="gram">
+          <tr><th>Вопрос</th><th>Ответ ДА / НЕТ</th></tr>
+          <tr><td><b>Do</b> you like milk?</td><td>Yes, I/we <b>do</b>.<br>No, I/we <b>don't</b>.</td></tr>
+          <tr><td><b>Does</b> he/she/it like milk?</td><td>Yes, he/she/it <b>does</b>.<br>No, he/she/it <b>doesn't</b>.</td></tr>
+          <tr><td><b>Do</b> they like milk?</td><td>Yes, they <b>do</b>.<br>No, they <b>don't</b>.</td></tr>
+        </table>
+      </div>
+
+      <div class="cheat-card">
+        <h3>4. Местоимения Some и Any</h3>
+        <p style="font-size:0.85rem; line-height:1.45; margin:0;">
+          • <b>Some</b> — в <b>утверждениях (+)</b> с неисчисляемыми и исчисляемыми во мн. числе:<br>
+          <i>There is <b>some</b> cheese in the fridge.<br>There are <b>some</b> apples in the fridge.</i><br>
+          • <b>Some</b> — в <b>вопросах-просьбах</b>:<br>
+          <i>Can I have <b>some</b> milk, please?</i><br>
+          • <b>Any</b> — в <b>отрицаниях (–) и вопросах (?)</b>:<br>
+          <i>There aren't <b>any</b> eggs on the table.<br>There isn't <b>any</b> water in the glass.<br>Are there <b>any</b> biscuits? / Is there <b>any</b> chocolate?</i>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Сундук с подарками -->
+<div class="modal" id="giftModal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeModal('giftModal')">✕</button>
+    <h2>🎁 Вкусный сундук подарков Spotlight 3</h2>
+    <p>Выполняй задания, зарабатывай звёзды и открывай все 6 призов и главный супер-подарок!</p>
+    <div class="gift-grid" id="giftGrid"></div>
+    <div class="surprise-box" id="superGiftBox"></div>
+  </div>
+</div>
+
+<!-- Сертификат о прохождении -->
+<div class="modal" id="certModal">
+  <div class="modal-box">
+    <button class="close-btn no-print" onclick="closeModal('certModal')">✕</button>
+    <div id="certPrintable" class="cert-paper">
+      <div style="font-size:2.6rem;">🏆🍕🥛</div>
+      <h2>СЕРТИФИКАТ О ПРОХОЖДЕНИИ</h2>
+      <p style="font-size:1.05rem; margin:4px 0;">Настоящим награждается ученик(ца)</p>
+      <input type="text" id="studentName" class="cert-name-input" placeholder="Впиши своё имя и фамилию" value="Знаток английского языка">
+      <p style="font-size:1.05rem; margin:8px 0;">за успешное прохождение 30 интерактивных игр по учебнику<br><b>Spotlight 3 • Module 3 (Present Simple и местоимения Some / Any)</b></p>
+      <div class="cert-stats">
+        <div class="cert-pill">⭐ Набрано звёзд: <span id="certStars">0</span> / 300</div>
+        <div class="cert-pill">🎮 Игр выполнено: <span id="certGames">0</span> / 30</div>
+        <div class="cert-pill">🏅 Оценка: <span id="certGrade">5 (Отлично!)</span></div>
+      </div>
+      <p style="font-size:0.9rem; color:#9A3412; margin-top:14px;">Дата выдачи: <span id="certDate"></span> • Spotlight 3 Interactive Club</p>
+    </div>
+    <div style="text-align:center; margin-top:16px;" class="no-print">
+      <button class="btn btn-cert" onclick="window.print()">🖨️ Распечатать / Сохранить в PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- Красивая музыкальная озвучка и синтез речи ---
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, dur = 0.22, type = 'sine', vol = 0.1) {
+  ensureAudio();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + dur);
+}
+
+function playSuccess() {
+  playTone(523.25, 0.12, 'triangle', 0.15);
+  setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.15), 100);
+  setTimeout(() => playTone(783.99, 0.14, 'triangle', 0.16), 200);
+  setTimeout(() => playTone(1046.50, 0.28, 'triangle', 0.18), 310);
+}
+
+function playError() {
+  playTone(220, 0.18, 'sawtooth', 0.09);
+  setTimeout(() => playTone(185, 0.24, 'sawtooth', 0.09), 150);
+}
+
+// Весёлая мелодия-перезвон (колокольчики)
+const chimeNotes = [
+  523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 783.99,
+  698.46, 880.00, 1046.50, 880.00, 659.25, 783.99, 587.33, 523.25
+];
+let noteStep = 0;
+
+function toggleMusic() {
+  ensureAudio();
+  const btn = document.getElementById('musicBtn');
+  if (musicPlaying) {
+    musicPlaying = false;
+    clearInterval(musicTimer);
+    btn.textContent = '🎵 Музыка: ВЫКЛ';
+  } else {
+    musicPlaying = true;
+    btn.textContent = '🎶 Музыка: ВКЛ';
+    musicTimer = setInterval(() => {
+      if (!musicPlaying) return;
+      playTone(chimeNotes[noteStep % chimeNotes.length], 0.34, 'sine', 0.05);
+      noteStep++;
+    }, 340);
+  }
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const clean = text.replace(/___/g, ' ').replace(/\//g, ' ');
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = 'en-GB';
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+// --- 30 интерактивных игр по Модулю 3 (по страницам учебника на фото) ---
+const games = [
+  // Блок 1: Present Simple — Утверждение (like / likes)
+  {
+    type: 'choice', tag: 'Игра 1 • Present Simple (+)', title: 'Любимая еда (I)',
+    task: 'Выбери правильную форму глагола: like или likes.',
+    en: 'I ___ pizza and ice cream.', ru: 'Я люблю пиццу и мороженое.',
+    options: ['like', 'likes', 'liking'], answer: 'like',
+    explain: 'С местоимением I используется начальная форма глагола без -s: like.'
+  },
+  {
+    type: 'choice', tag: 'Игра 2 • Present Simple (+)', title: 'Правило 3-го лица (He / She / It)',
+    task: 'В 3-м лице ед. числа к глаголу добавляется окончание -s! Выбери верный вариант.',
+    en: 'He ___ chicken and rice.', ru: 'Он любит курицу и рис.',
+    options: ['like', 'likes', 'do like'], answer: 'likes',
+    explain: 'Для he, she, it прибавляем окончание -s: He likes.'
+  },
+  {
+    type: 'choice', tag: 'Игра 3 • Present Simple (+)', title: 'Она любит молоко (She)',
+    task: 'Вставь пропущенный глагол.',
+    en: 'She ___ milk in the morning.', ru: 'Она любит молоко по утрам.',
+    options: ['like', 'likes'], answer: 'likes',
+    explain: 'She (она) — 3-е лицо ед. числа, поэтому ставим likes.'
+  },
+  {
+    type: 'choice', tag: 'Игра 4 • Present Simple (+)', title: 'Множественное число (They)',
+    task: 'Какая форма глагола нужна для слова «они» (they)?',
+    en: 'They ___ apples and bananas.', ru: 'Они любят яблоки и бананы.',
+    options: ['like', 'likes'], answer: 'like',
+    explain: 'Для множественного числа (we, you, they) окончание -s не нужно: like.'
+  },
+  {
+    type: 'match', tag: 'Игра 5 • Таблица со стр. 94', title: 'Соедини местоимение и глагол',
+    task: 'Вспомни таблицу «Present Simple: Утверждение».',
+    pairs: [
+      ['I / You', 'like'],
+      ['He / She', 'likes'],
+      ['It (котёнок)', 'likes'],
+      ['We / They', 'like']
+    ]
+  },
+
+  // Блок 2: Present Simple — Отрицание (don't / doesn't + глагол без -s)
+  {
+    type: 'choice', tag: 'Игра 6 • Present Simple (–)', title: 'Отрицание с I / We / They',
+    task: 'Выбери правильную краткую отрицательную форму.',
+    en: 'I ___ like carrots.', ru: 'Я не люблю морковь.',
+    options: ["don't", "doesn't", "not"], answer: "don't",
+    explain: 'Для I, you, we, they используем do not = don’t.'
+  },
+  {
+    type: 'choice', tag: 'Игра 7 • Present Simple (–)', title: 'Отрицание с He / She / It',
+    task: 'Вставь вспомогательный глагол для 3-го лица ед. числа.',
+    en: 'She ___ like cheese.', ru: 'Она не любит сыр.',
+    options: ["don't", "doesn't", "isn't"], answer: "doesn't",
+    explain: 'Для he, she, it в отрицании используется does not = doesn’t.'
+  },
+  {
+    type: 'choice', tag: 'Игра 8 • Ловушка правила!', title: 'Глагол после doesn’t',
+    task: 'Внимание! После doesn’t глагол стоит в начальной форме БЕЗ -s!',
+    en: "He doesn't ___ burgers.", ru: 'Он не любит бургеры.',
+    options: ['like', 'likes'], answer: 'like',
+    explain: 'Вспомогательный глагол doesn’t уже забрал букву -s на себя, поэтому пишем like!'
+  },
+  {
+    type: 'builder', tag: 'Игра 9 • Конструктор фразы', title: 'Собери отрицание',
+    task: 'Расставь слова по порядку.',
+    ru: 'Перевод: «Она не любит молоко».',
+    words: ['She', "doesn't", 'like', 'milk.'],
+    answer: "She doesn't like milk."
+  },
+  {
+    type: 'match', tag: 'Игра 10 • Полная и краткая форма', title: 'Соедини пары отрицаний',
+    task: 'Соедини полную форму со стр. 94 с краткой.',
+    pairs: [
+      ['do not like', "don't like"],
+      ['does not like', "doesn't like"],
+      ['He does not like', "He doesn't like"],
+      ['They do not like', "They don't like"]
+    ]
+  },
+
+  // Блок 3: Present Simple — Вопросы (Do / Does) и Краткие ответы
+  {
+    type: 'choice', tag: 'Игра 11 • Вопрос (?)', title: 'Пример из учебника со стр. 95',
+    task: 'Какое слово ставится в начале вопроса перед you?',
+    en: '___ you like pizza?', ru: 'Ты любишь пиццу?',
+    options: ['Do', 'Does', 'Are'], answer: 'Do',
+    explain: 'В вопросах со всеми лицами, кроме 3-го лица ед. числа, ставим Do.'
+  },
+  {
+    type: 'choice', tag: 'Игра 12 • Вопрос (?)', title: 'Пример про курицу со стр. 95',
+    task: 'Выбери правильное начало вопроса про него (he).',
+    en: '___ he like chicken?', ru: 'Он любит курицу?',
+    options: ['Do', 'Does', 'Is'], answer: 'Does',
+    explain: 'В 3-м лице ед. числа (he, she, it) вопрос начинается с Does!'
+  },
+  {
+    type: 'choice', tag: 'Игра 13 • Вопрос (?)', title: 'Глагол в вопросе с Does',
+    task: 'Проверь себя: нужна ли буква -s у глагола в вопросе с Does?',
+    en: 'Does she ___ chocolate?', ru: 'Она любит шоколад?',
+    options: ['like', 'likes'], answer: 'like',
+    explain: 'Как написано на стр. 95: Does + подлежащее + смысловой глагол в начальной форме (без -s).'
+  },
+  {
+    type: 'choice', tag: 'Игра 14 • Краткий ответ', title: 'Ответь на вопрос про молоко',
+    task: 'Выбери правильный краткий ответ со стр. 95!',
+    en: 'Do you like milk? — Yes, ___ .', ru: 'Ты любишь молоко? — Да.',
+    options: ['I do', 'I does', 'I like'], answer: 'I do',
+    explain: 'В кратких ответах используется Yes/No, местоимение и do/does: Yes, I do.'
+  },
+  {
+    type: 'choice', tag: 'Игра 15 • Краткий ответ', title: 'Отрицательный ответ с Does',
+    task: 'Подбери правильный ответ «Нет».',
+    en: 'Does he like milk? — No, ___ .', ru: 'Он любит молоко? — Нет.',
+    options: ["he doesn't", "he don't", "he isn't"], answer: "he doesn't",
+    explain: 'Вопрос начинается с Does → отвечаем No, he doesn’t.'
+  },
+  {
+    type: 'match', tag: 'Игра 16 • Вопросы и ответы', title: 'Соедини вопрос с кратким ответом',
+    task: 'Найди верный ответ из таблицы со стр. 95.',
+    pairs: [
+      ['Do you like milk?', 'Yes, I do.'],
+      ['Does she like milk?', "No, she doesn't."],
+      ['Do they like milk?', 'Yes, they do.'],
+      ['Does it like milk?', 'Yes, it does.']
+    ]
+  },
+  {
+    type: 'builder', tag: 'Игра 17 • Конструктор вопроса', title: 'Собери вопрос из учебника',
+    task: 'Поставь слова в нужном порядке.',
+    ru: 'Перевод: «Он любит курицу?»',
+    words: ['Does', 'he', 'like', 'chicken?'],
+    answer: 'Does he like chicken?'
+  },
+  {
+    type: 'input', tag: 'Игра 18 • Напиши сам', title: 'Впиши Do или Does',
+    task: 'Напечатай одно слово в начале вопроса.',
+    en: '___ they like milk?', ru: 'Они любят молоко?',
+    answer: 'Do',
+    explain: 'Перед местоимением they ставим Do.'
+  },
+
+  // Блок 4: Местоимения Some и Any (стр. 95–96)
+  {
+    type: 'choice', tag: 'Игра 19 • Some или Any', title: 'Сыр в холодильнике (+)',
+    task: 'В утвердительном предложении с неисчисляемым существительным ставим...',
+    en: 'There is ___ cheese in the fridge.', ru: 'В холодильнике есть немного сыра.',
+    options: ['some', 'any', 'a'], answer: 'some',
+    explain: 'Пример со стр. 95: Some употребляется с неисчисляемыми существительными в утверждениях.'
+  },
+  {
+    type: 'choice', tag: 'Игра 20 • Some или Any', title: 'Яблоки в холодильнике (+)',
+    task: 'Выбери слово для утверждения во множественном числе.',
+    en: 'There are ___ apples in the fridge.', ru: 'В холодильнике есть несколько яблок.',
+    options: ['some', 'any', 'an'], answer: 'some',
+    explain: 'Пример со стр. 95: Some употребляется с исчисляемыми во множественном числе в утверждениях.'
+  },
+  {
+    type: 'choice', tag: 'Игра 21 • Some или Any', title: 'Отрицание со стр. 95 (–)',
+    task: 'В отрицательных предложениях вместо some всегда используется...',
+    en: "There aren't ___ eggs on the table.", ru: 'На столе нет яиц.',
+    options: ['some', 'any'], answer: 'any',
+    explain: 'Any употребляется в отрицательных и вопросительных предложениях!'
+  },
+  {
+    type: 'choice', tag: 'Игра 22 • Some или Any', title: 'Вода в стакане (–)',
+    task: 'Выбери верное местоимение для отрицания.',
+    en: "There isn't ___ water in the glass.", ru: 'В стакане нет воды.',
+    options: ['some', 'any'], answer: 'any',
+    explain: 'Пример со стр. 95: There isn’t any water in the glass.'
+  },
+  {
+    type: 'choice', tag: 'Игра 23 • Some или Any', title: 'Вопрос про печенье (?)',
+    task: 'Какое слово нужно в обычном вопросе?',
+    en: 'Are there ___ biscuits?', ru: 'Есть ли печенье?',
+    options: ['some', 'any'], answer: 'any',
+    explain: 'Пример со стр. 95: Are there any biscuits? (в вопросах ставим any).'
+  },
+  {
+    type: 'choice', tag: 'Игра 24 • Some или Any', title: 'Вопрос про шоколад (?)',
+    task: 'Заполни пропуск в вопросе.',
+    en: 'Is there ___ chocolate?', ru: 'Есть ли шоколад?',
+    options: ['some', 'any'], answer: 'any',
+    explain: 'Пример со стр. 95: Is there any chocolate?'
+  },
+  {
+    type: 'choice', tag: 'Игра 25 • Особое правило со стр. 96!', title: 'Вежливая просьба',
+    task: 'В вопросах-просьбах используется SOME! Выбери правильное слово.',
+    en: 'Can I have ___ milk, please?', ru: 'Можно мне немного молока, пожалуйста?',
+    options: ['some', 'any'], answer: 'some',
+    explain: 'Правило со стр. 96: Some употребляется в вопросительных предложениях, выражающих просьбу!'
+  },
+  {
+    type: 'match', tag: 'Игра 26 • Перевод примеров', title: 'Соедини предложение и перевод',
+    task: 'Подбери точный перевод для предложений со стр. 95–96.',
+    pairs: [
+      ['There is some cheese.', 'Есть немного сыра.'],
+      ["There aren't any eggs.", 'Нет никаких яиц.'],
+      ['Are there any biscuits?', 'Есть ли печенье?'],
+      ['Can I have some milk, please?', 'Можно мне немного молока, пожалуйста?']
+    ]
+  },
+  {
+    type: 'builder', tag: 'Игра 27 • Конструктор просьбы', title: 'Собери вежливую просьбу',
+    task: 'Расставь слова из примера со стр. 96.',
+    ru: 'Перевод: «Можно мне немного молока, пожалуйста?»',
+    words: ['Can', 'I', 'have', 'some', 'milk,', 'please?'],
+    answer: 'Can I have some milk, please?'
+  },
+  {
+    type: 'input', tag: 'Игра 28 • Напиши сам', title: 'Впиши some или any',
+    task: 'Предложение утвердительное (+). Впиши нужное слово.',
+    en: 'There are ___ apples in the fridge.', ru: 'В холодильнике есть яблоки.',
+    answer: 'some',
+    explain: 'Предложение утвердительное, поэтому пишем some.'
+  },
+  {
+    type: 'input', tag: 'Игра 29 • Напиши сам', title: 'Впиши some или any в отрицание',
+    task: 'В предложении есть слово isn’t (–). Впиши нужное слово.',
+    en: "There isn't ___ water in the glass.", ru: 'В стакане нет воды.',
+    answer: 'any',
+    explain: 'В отрицании пишем any.'
+  },
+  {
+    type: 'builder', tag: 'Игра 30 • Супер-финал Модуля 3', title: 'Собери предложение про сыр',
+    task: 'Собери главное предложение со стр. 95.',
+    ru: 'Перевод: «В холодильнике есть немного сыра».',
+    words: ['There', 'is', 'some', 'cheese', 'in', 'the', 'fridge.'],
+    answer: 'There is some cheese in the fridge.'
+  }
+];
+
+const giftsList = [
+  { stars: 30, emoji: '🥛', name: 'Стакан тёплого молока' },
+  { stars: 80, emoji: '🧀', name: 'Кусочек сыра из холодильника' },
+  { stars: 130, emoji: '🍎', name: 'Спелые красные яблоки' },
+  { stars: 180, emoji: '🍪', name: 'Хрустящее печенье' },
+  { stars: 240, emoji: '🍫', name: 'Плитка сладкого шоколада' },
+  { stars: 300, emoji: '👑', name: 'Корона Шеф-Повара Spotlight 3' }
+];
+
+let currentIdx = 0;
+const completed = new Array(games.length).fill(false);
+let stars = 0;
+
+function updateHeader() {
+  document.getElementById('starCount').textContent = stars;
+  const done = completed.filter(Boolean).length;
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('progressFill').style.width = ((done / games.length) * 100) + '%';
+
+  let rank = 'Юный шеф-повар 👨‍🍳';
+  if (done >= 26) rank = 'Мастер Present Simple и Some/Any 👑';
+  else if (done >= 16) rank = 'Знаток английской кухни 🌟';
+  else if (done >= 6) rank = 'Помощник повара 🍕';
+  document.getElementById('rankLabel').textContent = rank;
+
+  const nav = document.getElementById('gameNav');
+  nav.innerHTML = '';
+  games.forEach((g, i) => {
+    const b = document.createElement('button');
+    b.className = 'nav-dot' + (i === currentIdx ? ' active' : '') + (completed[i] ? ' done' : '');
+    b.textContent = (i + 1) + (completed[i] ? '✓' : '');
+    b.onclick = () => { currentIdx = i; renderGame(); };
+    nav.appendChild(b);
+  });
+}
+
+function awardGame(idx, msg) {
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'feedback ok';
+  fb.innerHTML = '🎉 ' + msg;
+  if (!completed[idx]) {
+    completed[idx] = true;
+    stars += 10;
+    playSuccess();
+    updateHeader();
+  }
+}
+
+function failGame(msg) {
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'feedback err';
+  fb.innerHTML = '💡 Попробуй ещё раз! ' + msg;
+  playError();
+}
+
+function renderGame() {
+  const g = games[currentIdx];
+  const stage = document.getElementById('gameStage');
+  let bodyHtml = '';
+
+  if (g.type === 'choice') {
+    bodyHtml = `
+      <div class="prompt-box">
+        <div class="prompt-en">${g.en} <button class="btn btn-speak" onclick="speak(\`${g.en.replace(/'/g, "\'")}\`)">🔊 Слушать</button></div>
+        <div class="prompt-ru">${g.ru}</div>
+      </div>
+      <div class="options-grid">
+        ${g.options.map(opt => `<button class="opt-btn" onclick="checkChoice(this, \`${opt.replace(/'/g, "\'")}\`)">${opt}</button>`).join('')}
+      </div>
+    `;
+  } else if (g.type === 'input') {
+    bodyHtml = `
+      <div class="prompt-box">
+        <div class="prompt-en">${g.en} <button class="btn btn-speak" onclick="speak(\`${g.en.replace(/'/g, "\'")}\`)">🔊 Слушать</button></div>
+        <div class="prompt-ru">${g.ru}</div>
+      </div>
+      <div class="input-row">
+        <input type="text" id="userInput" class="text-input" placeholder="Введи ответ..." onkeydown="if(event.key==='Enter') checkInput()">
+        <button class="btn btn-cheat" onclick="checkInput()">Проверить ✓</button>
+      </div>
+    `;
+  } else if (g.type === 'builder') {
+    const shuffled = [...g.words].sort(() => Math.random() - 0.5);
+    bodyHtml = `
+      <div class="prompt-box">
+        <div class="prompt-ru" style="font-size:1.1rem; font-weight:700;">${g.ru}</div>
+        <button class="btn btn-speak" style="margin-top:8px;" onclick="speak(\`${g.answer.replace(/'/g, "\'")}\`)">🔊 Послушать образец</button>
+      </div>
+      <div class="builder-area" id="answerArea"></div>
+      <div class="word-bank" id="wordBank">
+        ${shuffled.map((w, i) => `<button class="chip" data-idx="${i}" onclick="toggleChip(this)">${w}</button>`).join('')}
+      </div>
+      <button class="btn btn-cheat" onclick="checkBuilder()">Проверить фразу ✓</button>
+    `;
+  } else if (g.type === 'match') {
+    const lefts = g.pairs.map((p, i) => ({ text: p[0], id: i })).sort(() => Math.random() - 0.5);
+    const rights = g.pairs.map((p, i) => ({ text: p[1], id: i })).sort(() => Math.random() - 0.5);
+    bodyHtml = `
+      <div class="match-cols">
+        <div class="match-col" id="leftCol">
+          ${lefts.map(item => `<div class="match-item" data-side="L" data-id="${item.id}" onclick="selectMatch(this)">${item.text}</div>`).join('')}
+        </div>
+        <div class="match-col" id="rightCol">
+          ${rights.map(item => `<div class="match-item" data-side="R" data-id="${item.id}" onclick="selectMatch(this)">${item.text}</div>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  stage.innerHTML = `
+    <div class="game-header">
+      <div>
+        <span class="game-tag">${g.tag}</span>
+        <h2 class="game-title">${g.title}</h2>
+      </div>
+      <div style="font-weight:800; color:#64748B;">Игра ${currentIdx + 1} / ${games.length}</div>
+    </div>
+    <div class="game-task">🎯 ${g.task}</div>
+    ${bodyHtml}
+    <div class="feedback" id="feedbackBox"></div>
+    <div class="game-footer">
+      <button class="btn" style="background:#E2E8F0;" onclick="prevGame()" ${currentIdx === 0 ? 'disabled' : ''}>⬅️ Назад</button>
+      <button class="btn" style="background:#F97316; color:#fff;" onclick="nextGame()">${currentIdx === games.length - 1 ? '🎁 Подарок и сертификат' : 'Следующая игра ➡️'}</button>
+    </div>
+  `;
+  updateHeader();
+}
+
+function checkChoice(btn, chosen) {
+  const g = games[currentIdx];
+  if (chosen === g.answer) {
+    btn.classList.add('correct');
+    speak(g.en.replace('___', g.answer));
+    awardGame(currentIdx, 'Отлично! ' + g.explain);
+  } else {
+    btn.classList.add('wrong');
+    failGame(g.explain);
+  }
+}
+
+function checkInput() {
+  const g = games[currentIdx];
+  const val = document.getElementById('userInput').value.trim().toLowerCase().replace(/’/g, "'");
+  if (val === g.answer.toLowerCase()) {
+    speak(g.en.replace('___', g.answer));
+    awardGame(currentIdx, 'Верно! ' + g.explain);
+  } else {
+    failGame(g.explain);
+  }
+}
+
+function toggleChip(chip) {
+  const bank = document.getElementById('wordBank');
+  const area = document.getElementById('answerArea');
+  if (chip.parentElement === bank) {
+    chip.classList.add('in-answer');
+    area.appendChild(chip);
+  } else {
+    chip.classList.remove('in-answer');
+    bank.appendChild(chip);
+  }
+}
+
+function checkBuilder() {
+  const g = games[currentIdx];
+  const area = document.getElementById('answerArea');
+  const built = Array.from(area.children).map(c => c.textContent).join(' ');
+  if (built === g.answer) {
+    speak(g.answer);
+    awardGame(currentIdx, 'Превосходно! Фраза собрана без ошибок!');
+  } else {
+    failGame('Проверь порядок слов и попробуй снова.');
+  }
+}
+
+let selL = null, selR = null;
+function selectMatch(el) {
+  if (el.classList.contains('matched')) return;
+  const side = el.dataset.side;
+  if (side === 'L') {
+    document.querySelectorAll('#leftCol .match-item').forEach(x => x.classList.remove('selected'));
+    el.classList.add('selected');
+    selL = el;
+    speak(el.textContent);
+  } else {
+    document.querySelectorAll('#rightCol .match-item').forEach(x => x.classList.remove('selected'));
+    el.classList.add('selected');
+    selR = el;
+  }
+
+  if (selL && selR) {
+    if (selL.dataset.id === selR.dataset.id) {
+      selL.classList.remove('selected');
+      selR.classList.remove('selected');
+      selL.classList.add('matched');
+      selR.classList.add('matched');
+      playTone(720, 0.14, 'sine', 0.12);
+      selL = null; selR = null;
+      const total = document.querySelectorAll('#leftCol .match-item').length;
+      const matched = document.querySelectorAll('#leftCol .matched').length;
+      if (matched === total) {
+        awardGame(currentIdx, 'Все пары соединены верно!');
+      }
+    } else {
+      playError();
+      const a = selL, b = selR;
+      selL = null; selR = null;
+      setTimeout(() => {
+        a.classList.remove('selected');
+        b.classList.remove('selected');
+      }, 350);
+    }
+  }
+}
+
+function prevGame() {
+  if (currentIdx > 0) { currentIdx--; renderGame(); }
+}
+
+function nextGame() {
+  if (currentIdx < games.length - 1) {
+    currentIdx++;
+    renderGame();
+  } else {
+    openGifts();
+  }
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function openGifts() {
+  const grid = document.getElementById('giftGrid');
+  grid.innerHTML = giftsList.map(g => {
+    const ok = stars >= g.stars;
+    return `
+      <div class="gift-item ${ok ? 'unlocked' : ''}">
+        <div class="gift-emoji">${ok ? g.emoji : '🔒'}</div>
+        <div style="font-weight:800; margin:6px 0;">${g.name}</div>
+        <div style="font-size:0.85rem; color:#64748B;">${ok ? 'Открыто! ✨' : 'Нужно ' + g.stars + ' ⭐'}</div>
+      </div>
+    `;
+  }).join('');
+
+  const box = document.getElementById('superGiftBox');
+  if (stars >= 250) {
+    box.innerHTML = `
+      <h3>🎉 УРА! Главный Супер-Подарок твой!</h3>
+      <p>Ты открыл(а) <b>Золотую Медаль Знатока Present Simple и Some/Any</b> 🏅 и праздничный торт 🎂!</p>
+      <button class="btn btn-music" onclick="playSuccess()">🎶 Включить фанфары победы!</button>
+      <button class="btn btn-cert" style="margin-left:8px;" onclick="closeModal('giftModal'); openCert();">🏆 Получить сертификат</button>
+    `;
+  } else {
+    box.innerHTML = `
+      <h3>🎁 Главный Супер-Приз откроется на 250 ⭐!</h3>
+      <p>У тебя сейчас <b>${stars} ⭐</b>. Продолжай играть, чтобы собрать все 6 вкусных призов и супер-подарок!</p>
+    `;
+  }
+  openModal('giftModal');
+}
+
+function openCert() {
+  const done = completed.filter(Boolean).length;
+  document.getElementById('certStars').textContent = stars;
+  document.getElementById('certGames').textContent = done;
+  let grade = '5 (Отлично!) 🌟';
+  if (done < 15) grade = '3 (Хорошее начало!) 👍';
+  else if (done < 25) grade = '4 (Хорошо!) ✨';
+  document.getElementById('certGrade').textContent = grade;
+  document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
+  openModal('certModal');
+  playSuccess();
+}
+
+renderGame();
+</script>
+</body>
+</html>
